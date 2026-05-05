@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprawdzeni wieku</title>
+</head>
+<body>
+    <input type="date" id="data">
+    <button onclick="sprawdz()">Sprawdź wiek</button>
+    <p id="wynik"></p>
+    <script>
+function sprawdz() {
+    let d = new Date();
+    let dataUrodzenia = new Date(document.getElementById("data").value);
+    let wiek = d.getFullYear() - dataUrodzenia.getFullYear();
+     if (isNaN(wiek)) {
+        document.getElementById("wynik").innerHTML = "Proszę wprowadzić poprawną datę.";
+        return;
+    }
+    if (wiek < 18) {
+        document.getElementById("wynik").innerHTML = "Nie możesz prowadzić samochodu i być prezydentem.";
+    } else if (wiek >= 18 && wiek < 35) {
+        document.getElementById("wynik").innerHTML = "Możesz prowadzić samochód i nie możesz być prezydentem.";
+    } else {
+        document.getElementById("wynik").innerHTML = "Możesz być prezydentem, ale i tak nie mozesz prowadzić samochodu.";
+    }
+}
+    </script>
+</body>
+</html>
